@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>MovieShelf | Movie & Book Collection</title>
+    <meta
+      name="description"
+      content="A personal movie and book collection manager."
+    />
+
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+
+  <body>
+    <header class="app-header">
+      <div class="container header-inner">
+        <a href="../../index.html" class="brand"> MovieShelf </a>
+
+        <a href="../../index.html" class="back-link"> ← Portfolio </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container">
+          <p class="eyebrow">Personal Collection</p>
+
+          <div class="hero-content">
+            <div>
+              <h1>My Movie & Book Collection</h1>
+
+              <p>
+                Keep track of what you've watched, read, or want to experience
+                next.
+              </p>
+            </div>
+
+            <button type="button" class="btn btn-primary" id="add-item-btn">
+              + Add to Collection
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filters -->
+      <section class="filters-section">
+        <div class="container">
+          <div class="filters">
+            <label class="search-field">
+              <span class="sr-only">Search collection</span>
+
+              <input
+                type="search"
+                id="search-input"
+                placeholder="Search titles..."
+              />
+            </label>
+
+            <label>
+              <span class="sr-only">Filter by type</span>
+
+              <select id="type-filter">
+                <option value="all">All Types</option>
+                <option value="movie">Movies</option>
+                <option value="book">Books</option>
+              </select>
+            </label>
+
+            <label>
+              <span class="sr-only">Filter by status</span>
+
+              <select id="status-filter">
+                <option value="all">All Status</option>
+                <option value="completed">Watched / Read</option>
+                <option value="watchlist">Watchlist / Reading List</option>
+              </select>
+            </label>
+
+            <label>
+              <span class="sr-only">Filter by rating</span>
+
+              <select id="rating-filter">
+                <option value="all">All Ratings</option>
+                <option value="5">5 Stars</option>
+                <option value="4">4+ Stars</option>
+                <option value="3">3+ Stars</option>
+                <option value="2">2+ Stars</option>
+                <option value="1">1+ Stars</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Statistics -->
+      <section class="stats-section">
+        <div class="container">
+          <div class="stats">
+            <div class="stat">
+              <span class="stat-value" id="total-count">0</span>
+              <span class="stat-label">Total Items</span>
+            </div>
+
+            <div class="stat">
+              <span class="stat-value" id="completed-count">0</span>
+              <span class="stat-label">Watched / Read</span>
+            </div>
+
+            <div class="stat">
+              <span class="stat-value" id="watchlist-count">0</span>
+              <span class="stat-label">Watchlist</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Collection -->
+      <section class="collection-section">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Your Collection</p>
+              <h2>Explore your library</h2>
+            </div>
+
+            <span id="results-count"> 0 items </span>
+          </div>
+
+          <div class="collection-grid" id="collection-grid">
+            <!-- JavaScript will render cards here -->
+          </div>
+
+          <div class="empty-state" id="empty-state" hidden>
+            <h3>No items found</h3>
+
+            <p>
+              Try changing your search or filters, or add something new to your
+              collection.
+            </p>
+
+            <button type="button" class="btn btn-primary" id="empty-add-btn">
+              Add an item
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Add/Edit Modal -->
+    <dialog class="item-modal" id="item-modal">
+      <form id="item-form">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow">Collection</p>
+            <h2 id="modal-title">Add Item</h2>
+          </div>
+
+          <button
+            type="button"
+            class="modal-close"
+            id="modal-close"
+            aria-label="Close form"
+          >
+            ×
+          </button>
+        </div>
+
+        <div class="form-fields">
+          <label>
+            Title
+            <input
+              type="text"
+              id="item-title"
+              name="title"
+              placeholder="Enter title"
+              required
+            />
+          </label>
+
+          <label>
+            Type
+            <select id="item-type" name="type" required>
+              <option value="movie">Movie</option>
+              <option value="book">Book</option>
+            </select>
+          </label>
+
+          <label>
+            Genre
+            <input
+              type="text"
+              id="item-genre"
+              name="genre"
+              placeholder="e.g. Sci-Fi"
+              required
+            />
+          </label>
+
+          <label>
+            Rating
+            <input
+              type="number"
+              id="item-rating"
+              name="rating"
+              min="1"
+              max="5"
+              step="0.1"
+              placeholder="1 - 5"
+              required
+            />
+          </label>
+
+          <label>
+            Status
+            <select id="item-status" name="status" required>
+              <option value="watchlist">Watchlist / Reading List</option>
+
+              <option value="completed">Watched / Read</option>
+            </select>
+          </label>
+
+          <label>
+            Notes
+            <textarea
+              id="item-notes"
+              name="notes"
+              rows="4"
+              placeholder="Add a note..."
+            ></textarea>
+          </label>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancel-btn">
+            Cancel
+          </button>
+
+          <button type="submit" class="btn btn-primary">Save Item</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="./js/app.js"></script>
+  </body>
+</html>
